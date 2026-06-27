@@ -1,0 +1,38 @@
+2026-06-27 16:53:13 | INFO    | Experiment: efficientnetv2_s_baseline | device: cuda
+2026-06-27 16:53:17 | INFO    | Splits | train: 71107  val: 15417  test: 25596
+2026-06-27 16:53:25 | INFO    | Model: efficientnetv2_s | trainable params: 20195422
+2026-06-27 17:02:52 | INFO    | Epoch 1/25 | train_loss 1.0136 | val_loss 0.9522 | macro_auroc 0.7990 | micro_auroc 0.8085 | 567.2s
+2026-06-27 17:02:53 | INFO    | New best macro_auroc = 0.7990 (epoch 1)
+2026-06-27 17:10:23 | INFO    | Epoch 2/25 | train_loss 0.9070 | val_loss 0.9007 | macro_auroc 0.8224 | micro_auroc 0.8288 | 450.0s
+2026-06-27 17:10:24 | INFO    | New best macro_auroc = 0.8224 (epoch 2)
+2026-06-27 17:17:55 | INFO    | Epoch 3/25 | train_loss 0.8436 | val_loss 0.8795 | macro_auroc 0.8330 | micro_auroc 0.8462 | 450.9s
+2026-06-27 17:17:56 | INFO    | New best macro_auroc = 0.8330 (epoch 3)
+2026-06-27 17:25:29 | INFO    | Epoch 4/25 | train_loss 0.8018 | val_loss 0.8832 | macro_auroc 0.8310 | micro_auroc 0.8517 | 452.4s
+2026-06-27 17:33:03 | INFO    | Epoch 5/25 | train_loss 0.7610 | val_loss 0.8935 | macro_auroc 0.8294 | micro_auroc 0.8510 | 453.9s
+2026-06-27 17:40:38 | INFO    | Epoch 6/25 | train_loss 0.7123 | val_loss 0.9333 | macro_auroc 0.8222 | micro_auroc 0.8501 | 454.7s
+2026-06-27 17:48:12 | INFO    | Epoch 7/25 | train_loss 0.6623 | val_loss 0.9777 | macro_auroc 0.8215 | micro_auroc 0.8499 | 453.7s
+2026-06-27 18:00:24 | INFO    | Epoch 8/25 | train_loss 0.6109 | val_loss 1.0475 | macro_auroc 0.8206 | micro_auroc 0.8572 | 731.2s
+2026-06-27 18:04:06 | INFO    | Experiment: efficientnetv2_s_baseline | device: cuda
+2026-06-27 18:04:10 | INFO    | Splits | train: 71107  val: 15417  test: 25596
+2026-06-27 18:04:11 | INFO    | Model: efficientnetv2_s | trainable params: 20195422
+2026-06-27 18:07:25 | INFO    | Experiment: efficientnetv2_s_baseline | device: cuda
+2026-06-27 18:07:27 | INFO    | Splits | train: 71107  val: 15417  test: 25596
+2026-06-27 18:07:27 | INFO    | Model: efficientnetv2_s | trainable params: 20195422
+2026-06-27 18:07:28 | INFO    | Resumed from checkpoints/efficientnetv2_s_baseline/last.pt at epoch 9
+2026-06-27 18:20:16 | INFO    | Epoch 9/25 | train_loss 0.5599 | val_loss 1.1315 | macro_auroc 0.8155 | micro_auroc 0.8530 | 767.7s
+2026-06-27 18:20:18 | INFO    | New best macro_auroc = 0.8155 (epoch 9)
+2026-06-27 18:29:45 | INFO    | Epoch 10/25 | train_loss 0.5021 | val_loss 1.2730 | macro_auroc 0.8137 | micro_auroc 0.8557 | 567.0s
+2026-06-27 18:37:54 | INFO    | Epoch 11/25 | train_loss 0.4577 | val_loss 1.4089 | macro_auroc 0.8168 | micro_auroc 0.8596 | 487.7s
+2026-06-27 18:37:55 | INFO    | New best macro_auroc = 0.8168 (epoch 11)
+2026-06-27 18:46:15 | INFO    | Epoch 12/25 | train_loss 0.4136 | val_loss 1.5918 | macro_auroc 0.8042 | micro_auroc 0.8553 | 500.3s
+2026-06-27 18:54:54 | INFO    | Epoch 13/25 | train_loss 0.3770 | val_loss 1.7437 | macro_auroc 0.8087 | micro_auroc 0.8589 | 518.2s
+2026-06-27 19:03:51 | INFO    | Epoch 14/25 | train_loss 0.3437 | val_loss 1.8444 | macro_auroc 0.8087 | micro_auroc 0.8592 | 536.1s
+2026-06-27 19:11:53 | INFO    | Epoch 15/25 | train_loss 0.3109 | val_loss 2.0748 | macro_auroc 0.8041 | micro_auroc 0.8590 | 481.7s
+2026-06-27 19:19:40 | INFO    | Epoch 16/25 | train_loss 0.2858 | val_loss 2.2893 | macro_auroc 0.7988 | micro_auroc 0.8579 | 466.5s
+2026-06-27 19:27:44 | INFO    | Epoch 17/25 | train_loss 0.2873 | val_loss 2.3901 | macro_auroc 0.7941 | micro_auroc 0.8538 | 483.6s
+2026-06-27 19:27:44 | INFO    | Early stopping triggered at epoch 17.
+2026-06-27 19:27:45 | INFO    | Loaded best model from epoch 11 for final evaluation.
+2026-06-27 19:28:17 | INFO    | Saved optimised thresholds to outputs\efficientnetv2_s_baseline\thresholds.json
+2026-06-27 19:30:12 | INFO    | Test | loss 2.1270 | macro_auroc 0.7836 | micro_auroc 0.8300 | macro_f1 0.3185
+2026-06-27 19:30:15 | INFO    | Saved Grad-CAM examples to reports\efficientnetv2_s_baseline\gradcam
+2026-06-27 19:30:15 | INFO    | Done. Reports in reports\efficientnetv2_s_baseline

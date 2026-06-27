@@ -1,0 +1,29 @@
+2026-06-27 15:10:57 | INFO    | Experiment: densenet121_baseline | device: cuda
+2026-06-27 15:11:24 | INFO    | Experiment: densenet121_baseline | device: cuda
+2026-06-27 15:11:29 | INFO    | Splits | train: 71107  val: 15417  test: 25596
+2026-06-27 15:11:31 | INFO    | Model: densenet121 | trainable params: 6968206
+2026-06-27 15:20:17 | INFO    | Epoch 1/25 | train_loss 1.0104 | val_loss 0.9555 | macro_auroc 0.7991 | micro_auroc 0.8061 | 525.6s
+2026-06-27 15:20:17 | INFO    | New best macro_auroc = 0.7991 (epoch 1)
+2026-06-27 15:27:06 | INFO    | Epoch 2/25 | train_loss 0.9273 | val_loss 0.9231 | macro_auroc 0.8163 | micro_auroc 0.8217 | 409.0s
+2026-06-27 15:27:06 | INFO    | New best macro_auroc = 0.8163 (epoch 2)
+2026-06-27 15:34:00 | INFO    | Epoch 3/25 | train_loss 0.8772 | val_loss 0.9077 | macro_auroc 0.8240 | micro_auroc 0.8336 | 413.4s
+2026-06-27 15:34:00 | INFO    | New best macro_auroc = 0.8240 (epoch 3)
+2026-06-27 15:40:55 | INFO    | Epoch 4/25 | train_loss 0.8463 | val_loss 0.8933 | macro_auroc 0.8280 | micro_auroc 0.8423 | 414.5s
+2026-06-27 15:40:55 | INFO    | New best macro_auroc = 0.8280 (epoch 4)
+2026-06-27 15:47:50 | INFO    | Epoch 5/25 | train_loss 0.8189 | val_loss 0.8841 | macro_auroc 0.8323 | micro_auroc 0.8464 | 414.6s
+2026-06-27 15:47:50 | INFO    | New best macro_auroc = 0.8323 (epoch 5)
+2026-06-27 15:54:45 | INFO    | Epoch 6/25 | train_loss 0.7946 | val_loss 0.8933 | macro_auroc 0.8304 | micro_auroc 0.8519 | 414.7s
+2026-06-27 16:01:40 | INFO    | Epoch 7/25 | train_loss 0.7664 | val_loss 0.8843 | macro_auroc 0.8378 | micro_auroc 0.8561 | 414.8s
+2026-06-27 16:01:41 | INFO    | New best macro_auroc = 0.8378 (epoch 7)
+2026-06-27 16:08:37 | INFO    | Epoch 8/25 | train_loss 0.7380 | val_loss 0.8970 | macro_auroc 0.8332 | micro_auroc 0.8562 | 415.5s
+2026-06-27 16:15:33 | INFO    | Epoch 9/25 | train_loss 0.7061 | val_loss 0.9251 | macro_auroc 0.8314 | micro_auroc 0.8532 | 416.2s
+2026-06-27 16:22:31 | INFO    | Epoch 10/25 | train_loss 0.6739 | val_loss 0.9712 | macro_auroc 0.8252 | micro_auroc 0.8527 | 417.2s
+2026-06-27 16:29:51 | INFO    | Epoch 11/25 | train_loss 0.6368 | val_loss 0.9989 | macro_auroc 0.8294 | micro_auroc 0.8545 | 440.5s
+2026-06-27 16:36:57 | INFO    | Epoch 12/25 | train_loss 0.6024 | val_loss 1.0444 | macro_auroc 0.8276 | micro_auroc 0.8568 | 425.0s
+2026-06-27 16:44:51 | INFO    | Epoch 13/25 | train_loss 0.5690 | val_loss 1.1233 | macro_auroc 0.8240 | micro_auroc 0.8593 | 474.6s
+2026-06-27 16:44:52 | INFO    | Early stopping triggered at epoch 13.
+2026-06-27 16:44:52 | INFO    | Loaded best model from epoch 7 for final evaluation.
+2026-06-27 16:45:32 | INFO    | Saved optimised thresholds to outputs\densenet121_baseline\thresholds.json
+2026-06-27 16:48:01 | INFO    | Test | loss 1.2497 | macro_auroc 0.8026 | micro_auroc 0.8289 | macro_f1 0.3275
+2026-06-27 16:48:03 | WARNING | Grad-CAM generation skipped: Output 0 of BackwardHookFunctionBackward is a view and is being modified inplace. This view was created inside a custom Function (or because an input was returned as-is) and the autograd logic to handle view+inplace would override the custom backward associated with the custom Function, leading to incorrect gradients. This behavior is forbidden. You can fix this by cloning the output of the custom Function.
+2026-06-27 16:48:03 | INFO    | Done. Reports in reports\densenet121_baseline

@@ -1,0 +1,99 @@
+# =============================================================================
+# Configuration for NIH ChestX-ray14 multi-label classification.
+#
+# Every hyperparameter is configurable from this file. Switching the backbone
+# (e.g. densenet121 -> efficientnetv2_s) only requires editing `model.name`.
+# =============================================================================
+
+experiment:
+  name: efficientnetv2_s_baseline      # used to namespace checkpoints / logs / reports
+  seed: 42
+  deterministic: true             # enable fully deterministic CUDA algorithms
+
+# -----------------------------------------------------------------------------
+# Data
+# -----------------------------------------------------------------------------
+data:
+  # Root directory containing the resized 224x224 images.
+  image_dir: images-224
+  # CSV with image names + labels. Two formats are supported automatically:
+  #   1) NIH "Data_Entry_2017.csv" (columns: "Image Index", "Finding Labels")
+  #   2) A pre-built one-hot CSV (column "Image Index" + one column per class).
+  csv_path: Data_Entry_2017.csv
+  # If true, rows whose image file is absent from image_dir are dropped. This
+  # makes partial image sets (e.g. the 224px subset) work out of the box.
+  filter_missing: true
+  # Optional official split files (one image name per line). If null, a random
+  # patient-wise split is generated using the ratios below.
+  train_val_list: train_val_list.txt            # e.g. data/train_val_list.txt
+  test_list: test_list.txt                 # e.g. data/test_list.txt
+  val_split: 0.15                 # used only when split files are absent
+  test_split: 0.15
+  image_size: 224
+  # Sampling strategy for class imbalance: "weighted" uses a
+  # WeightedRandomSampler; "none" uses a normal shuffled sampler.
+  sampler: none
+
+# -----------------------------------------------------------------------------
+# Model
+# -----------------------------------------------------------------------------
+model:
+  name: efficientnetv2_s               # densenet121 | efficientnetv2_s | convnext_tiny | resnet50 | swin_tiny
+  pretrained: true
+  dropout: 0.2
+
+# -----------------------------------------------------------------------------
+# Loss
+# -----------------------------------------------------------------------------
+loss:
+  name: weighted_bce              # weighted_bce | focal | asymmetric
+  # Used when name == weighted_bce. If true, pos_weight is computed from data.
+  use_pos_weight: true
+  # Focal loss parameters.
+  focal_gamma: 2.0
+  focal_alpha: 0.25
+  # Asymmetric loss parameters.
+  asl_gamma_neg: 4.0
+  asl_gamma_pos: 1.0
+  asl_clip: 0.05
+
+# -----------------------------------------------------------------------------
+# Optimizer
+# -----------------------------------------------------------------------------
+optimizer:
+  name: adamw
+  lr: 1.0e-4
+  weight_decay: 1.0e-5
+  grad_clip_norm: 5.0             # set to null to disable gradient clipping
+
+# -----------------------------------------------------------------------------
+# Scheduler
+# -----------------------------------------------------------------------------
+scheduler:
+  name: cosine_warmup             # cosine_warmup | cosine | onecycle
+  warmup_epochs: 2
+  min_lr: 1.0e-6
+  onecycle_max_lr: 3.0e-4         # used only when name == onecycle
+
+# -----------------------------------------------------------------------------
+# Training
+# -----------------------------------------------------------------------------
+training:
+  epochs: 25
+  batch_size: 32                  # tuned for 6GB VRAM with AMP at 224px
+  grad_accum_steps: 2             # effective batch = batch_size * grad_accum_steps
+  num_workers: 4
+  amp: true                       # mixed precision
+  pin_memory: true
+  persistent_workers: true
+  early_stopping_patience: 6      # epochs without macro AUROC improvement
+  monitor_metric: macro_auroc     # metric used for "best" checkpoint / early stop
+
+# -----------------------------------------------------------------------------
+# Paths (created automatically if missing)
+# -----------------------------------------------------------------------------
+paths:
+  checkpoint_dir: checkpoints
+  log_dir: logs
+  output_dir: outputs
+  report_dir: reports

@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Dataset (large raw data — not committed)
+images-224/
+images/
+data/
+*.tar.gz
+# Keep the label CSVs so the repo is self-describing
+!Data_Entry_2017.csv
+!BBox_List_2017_Official_NIH.csv
+
+# Model checkpoints (large binaries — not committed)
+checkpoints/**/*.pt
+
+# Generated artifacts that ARE committed (small: plots, metrics, results):
+#   reports/, logs/, outputs/ are intentionally tracked so the README renders
+#   and results are reproducible/inspectable on GitHub.
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+

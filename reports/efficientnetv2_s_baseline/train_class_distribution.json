@@ -1,0 +1,16 @@
+{
+  "Atelectasis": 6741,
+  "Cardiomegaly": 1398,
+  "Effusion": 7021,
+  "Infiltration": 11241,
+  "Mass": 3340,
+  "Nodule": 3824,
+  "Pneumonia": 713,
+  "Pneumothorax": 2150,
+  "Consolidation": 2294,
+  "Edema": 1122,
+  "Emphysema": 1129,
+  "Fibrosis": 1022,
+  "Pleural_Thickening": 1807,
+  "Hernia": 118
+}

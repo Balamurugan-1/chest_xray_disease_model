@@ -1,0 +1,51 @@
+experiment:
+  name: densenet121_baseline
+  seed: 42
+  deterministic: true
+data:
+  image_dir: images-224
+  csv_path: Data_Entry_2017.csv
+  filter_missing: true
+  train_val_list: train_val_list.txt
+  test_list: test_list.txt
+  val_split: 0.15
+  test_split: 0.15
+  image_size: 224
+  sampler: none
+model:
+  name: densenet121
+  pretrained: true
+  dropout: 0.2
+loss:
+  name: weighted_bce
+  use_pos_weight: true
+  focal_gamma: 2.0
+  focal_alpha: 0.25
+  asl_gamma_neg: 4.0
+  asl_gamma_pos: 1.0
+  asl_clip: 0.05
+optimizer:
+  name: adamw
+  lr: 0.0001
+  weight_decay: 1.0e-05
+  grad_clip_norm: 5.0
+scheduler:
+  name: cosine_warmup
+  warmup_epochs: 2
+  min_lr: 1.0e-06
+  onecycle_max_lr: 0.0003
+training:
+  epochs: 25
+  batch_size: 32
+  grad_accum_steps: 2
+  num_workers: 4
+  amp: true
+  pin_memory: true
+  persistent_workers: true
+  early_stopping_patience: 6
+  monitor_metric: macro_auroc
+paths:
+  checkpoint_dir: checkpoints
+  log_dir: logs
+  output_dir: outputs
+  report_dir: reports
