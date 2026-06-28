@@ -83,7 +83,6 @@ def main() -> None:
     criterion = build_loss(config["loss"], pos_weight=data.pos_weight)
     trainer = Trainer(model, torch.optim.AdamW(model.parameters(), lr=1e-4), criterion, device, amp=config["training"]["amp"])
 
-    # Resolve thresholds: load, or optimise on the validation split.
     if args.thresholds is not None:
         thr_map = load_json(args.thresholds)
         thresholds = np.array([thr_map[name] for name in NIH_LABELS], dtype=np.float32)

@@ -56,7 +56,6 @@ def measure_inference_time(model: torch.nn.Module, device: torch.device, image_s
     """Return mean single-image forward latency in milliseconds."""
     model.eval()
     dummy = torch.randn(1, 3, image_size, image_size, device=device)
-    # Warmup.
     for _ in range(10):
         model(dummy)
     if device.type == "cuda":
@@ -156,7 +155,6 @@ def main() -> None:
 
     rows: List[Dict[str, Any]] = []
     for model_name in args.models:
-        # Re-seed before each run so every model sees identical data ordering.
         seed_everything(seed, config["experiment"].get("deterministic", True))
         generator = torch.Generator().manual_seed(seed)
         data = build_dataloaders(copy.deepcopy(config), generator=generator)

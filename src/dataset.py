@@ -27,8 +27,6 @@ from torch.utils.data import DataLoader, Dataset, WeightedRandomSampler
 from .transforms import build_train_transforms, build_val_transforms
 from .utils import NIH_LABELS, seed_worker
 
-# Reading with OpenCV is faster than PIL for large image counts; disable its
-# internal threading so it plays well with DataLoader workers.
 cv2.setNumThreads(0)
 
 
@@ -53,7 +51,6 @@ def load_label_dataframe(csv_path: str | Path) -> pd.DataFrame:
         raise ValueError("CSV must contain an 'Image Index' column.")
 
     if "Finding Labels" in df.columns:
-        # Original NIH format: explode the pipe-separated label strings.
         one_hot = np.zeros((len(df), len(NIH_LABELS)), dtype=np.float32)
         label_to_idx = {label: i for i, label in enumerate(NIH_LABELS)}
         for row_idx, labels in enumerate(df["Finding Labels"].astype(str)):
@@ -96,12 +93,10 @@ def split_dataframe(
         train_val_set = set(train_val_names)
         test_df = df[df["Image Index"].isin(test_set)].reset_index(drop=True)
         train_val_df = df[df["Image Index"].isin(train_val_set)].reset_index(drop=True)
-        # Carve a validation slice out of the train/val pool, patient-wise.
         rel_val = val_split / (1.0 - test_split) if (1.0 - test_split) > 0 else val_split
         train_df, val_df = _patientwise_split(train_val_df, rel_val, seed)
         return train_df, val_df, test_df
 
-    # Random patient-wise split.
     patients = df["patient_id"].unique()
     rng = np.random.default_rng(seed)
     rng.shuffle(patients)
@@ -142,7 +137,6 @@ def compute_pos_weights(df: pd.DataFrame) -> torch.Tensor:
     labels = df[NIH_LABELS].to_numpy(dtype=np.float32)
     positives = labels.sum(axis=0)
     negatives = len(labels) - positives
-    # Avoid division by zero for classes absent from the split.
     pos_weight = np.where(positives > 0, negatives / np.maximum(positives, 1.0), 1.0)
     pos_weight = np.clip(pos_weight, a_min=1.0, a_max=50.0)
     return torch.tensor(pos_weight, dtype=torch.float32)

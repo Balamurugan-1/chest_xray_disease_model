@@ -36,7 +36,6 @@ import pandas as pd
 
 from src.utils import NIH_LABELS, load_config, load_json, save_json
 
-# Row pattern for the per-class table written by metrics.write_metrics_markdown.
 _ROW_RE = re.compile(r"^\|\s*([A-Za-z_]+)\s*\|(.+)\|\s*$")
 
 
@@ -78,7 +77,6 @@ def parse_per_class_metrics(md_path: Path) -> tuple[Dict[str, float], Dict[str, 
         if cls not in NIH_LABELS:
             continue
         cells = [c.strip() for c in match.group(2).split("|")]
-        # cells: [AUROC, Precision, Recall, F1, Threshold]
         auroc[cls] = float("nan") if cells[0] == "n/a" else float(cells[0])
         f1[cls] = float(cells[3])
     return auroc, f1
@@ -128,7 +126,7 @@ def benchmark_inference(
         import torch
 
         from src.models import create_model
-    except Exception:  # torch not installed in this interpreter
+    except Exception:
         return
 
     ckpt_path = checkpoint_dir / exp.name / "best.pt"
@@ -148,7 +146,7 @@ def benchmark_inference(
     with torch.no_grad():
         single = torch.randn(1, 3, image_size, image_size, device=device)
         batch = torch.randn(batch_size, 3, image_size, image_size, device=device)
-        for _ in range(10):  # warmup
+        for _ in range(10):
             model(single)
         if device.type == "cuda":
             torch.cuda.synchronize()
@@ -178,9 +176,6 @@ def benchmark_inference(
         torch.cuda.empty_cache()
 
 
-# -----------------------------------------------------------------------------
-# Plots
-# -----------------------------------------------------------------------------
 def plot_summary_metrics(experiments: List[Experiment], out_path: Path) -> None:
     """Grouped bars for macro/micro AUROC and macro/micro F1."""
     metrics = ["macro_auroc", "micro_auroc", "macro_f1", "micro_f1"]

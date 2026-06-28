@@ -84,7 +84,6 @@ def main() -> None:
     seed = config["experiment"]["seed"]
     seed_everything(seed, deterministic=config["experiment"].get("deterministic", True))
 
-    # Namespaced output directories.
     paths = config["paths"]
     ckpt_dir = Path(paths["checkpoint_dir"]) / exp_name
     log_dir = Path(paths["log_dir"]) / exp_name
@@ -99,7 +98,6 @@ def main() -> None:
     device = get_device()
     generator = torch.Generator().manual_seed(seed)
 
-    # ---- Data -----------------------------------------------------------------
     data = build_dataloaders(config, generator=generator)
     logger.info(
         "Splits | train: %d  val: %d  test: %d",
@@ -107,7 +105,6 @@ def main() -> None:
     )
     save_json(get_class_distribution(data.train_df), report_dir / "train_class_distribution.json")
 
-    # ---- Model / loss / optimizer / scheduler --------------------------------
     model = create_model(
         config["model"]["name"],
         num_classes=len(NIH_LABELS),
@@ -135,7 +132,6 @@ def main() -> None:
         grad_clip_norm=config["optimizer"].get("grad_clip_norm"),
     )
 
-    # ---- Logging sinks --------------------------------------------------------
     writer = SummaryWriter(log_dir=str(log_dir / "tb"))
     writer.add_text("config", "```\n" + "\n".join(f"{k}: {v}" for k, v in flatten_config(config).items()) + "\n```")
     csv_logger = CSVLogger(log_dir / "metrics.csv")
@@ -149,7 +145,6 @@ def main() -> None:
     best_epoch = 0
     start_epoch = 1
 
-    # ---- Resume ---------------------------------------------------------------
     if args.resume:
         ckpt = load_checkpoint(args.resume, map_location=device)
         trainer.load_state_dict(ckpt)
@@ -159,7 +154,6 @@ def main() -> None:
         history = ckpt.get("history", history)
         logger.info("Resumed from %s at epoch %d", args.resume, start_epoch)
 
-    # ---- Training loop --------------------------------------------------------
     epochs = config["training"]["epochs"]
     for epoch in range(start_epoch, epochs + 1):
         epoch_start = time.time()
@@ -221,7 +215,6 @@ def main() -> None:
 
     writer.close()
 
-    # ---- Load best model, optimise thresholds on val, evaluate on test --------
     best_ckpt = load_checkpoint(ckpt_dir / "best.pt", map_location=device)
     trainer.model.load_state_dict(best_ckpt["model"])
     logger.info("Loaded best model from epoch %d for final evaluation.", best_ckpt.get("best_epoch", best_epoch))
@@ -240,7 +233,6 @@ def main() -> None:
         test_loss, test_auroc["macro_auroc"], test_auroc["micro_auroc"], test_cls["macro_f1"],
     )
 
-    # ---- Reports --------------------------------------------------------------
     plot_training_curves(history, report_dir / "training_curves.png")
     plot_lr_schedule(trainer.lr_history, report_dir / "lr_schedule.png")
     plot_per_class_auroc(test_auroc["per_class"], report_dir / "per_class_auroc.png")
@@ -266,7 +258,6 @@ def main() -> None:
     }
     save_json(summary, report_dir / "summary.json")
 
-    # Grad-CAM examples on a handful of test images.
     try:
         generate_gradcam_examples(
             model=trainer.model,
@@ -279,7 +270,7 @@ def main() -> None:
             num_examples=8,
         )
         logger.info("Saved Grad-CAM examples to %s", report_dir / "gradcam")
-    except Exception as exc:  # visualisation must never crash a finished run
+    except Exception as exc:
         logger.warning("Grad-CAM generation skipped: %s", exc)
 
     logger.info("Done. Reports in %s", report_dir)

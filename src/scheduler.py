@@ -36,7 +36,7 @@ class CosineWarmupScheduler(LRScheduler):
         self.min_lr = min_lr
         super().__init__(optimizer, last_epoch)
 
-    def get_lr(self) -> list[float]:  # type: ignore[override]
+    def get_lr(self) -> list[float]:
         epoch = self.last_epoch
         lrs = []
         for base_lr in self.base_lrs:

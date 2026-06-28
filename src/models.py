@@ -55,10 +55,6 @@ class ChestXrayModel(nn.Module):
         return self.classifier(pooled)
 
 
-# -----------------------------------------------------------------------------
-# Backbone builders: each returns (backbone_module, feature_dim,
-# gradcam_layer, forward_features_fn).
-# -----------------------------------------------------------------------------
 def _build_densenet121(
     pretrained: bool,
 ) -> Tuple[nn.Module, int, nn.Module, Callable[[nn.Module, torch.Tensor], torch.Tensor]]:
@@ -111,7 +107,6 @@ def _build_resnet50(
     weights = models.ResNet50_Weights.IMAGENET1K_V2 if pretrained else None
     net = models.resnet50(weights=weights)
     feature_dim = net.fc.in_features
-    # Expose everything up to (but excluding) avgpool + fc as a feature module.
     features = nn.Sequential(
         net.conv1, net.bn1, net.relu, net.maxpool,
         net.layer1, net.layer2, net.layer3, net.layer4,
@@ -129,13 +124,13 @@ def _build_swin_tiny(
 ) -> Tuple[nn.Module, int, nn.Module, Callable[[nn.Module, torch.Tensor], torch.Tensor]]:
     weights = models.Swin_T_Weights.IMAGENET1K_V1 if pretrained else None
     net = models.swin_t(weights=weights)
-    features = net.features  # outputs BxHxWxC
+    features = net.features
     feature_dim = net.head.in_features
     gradcam_layer = features[-1]
 
     def forward_features(backbone: nn.Module, x: torch.Tensor) -> torch.Tensor:
-        out = backbone(x)  # BxHxWxC for torchvision swin
-        return out.permute(0, 3, 1, 2).contiguous()  # -> BxCxHxW
+        out = backbone(x)
+        return out.permute(0, 3, 1, 2).contiguous()
 
     return features, feature_dim, gradcam_layer, forward_features
 
@@ -203,10 +198,10 @@ class GradCAM:
             model.gradcam_layer.register_full_backward_hook(self._save_gradient),
         ]
 
-    def _save_activation(self, module, inputs, output) -> None:  # noqa: ANN001
+    def _save_activation(self, module, inputs, output) -> None:
         self.activations = output.detach()
 
-    def _save_gradient(self, module, grad_input, grad_output) -> None:  # noqa: ANN001
+    def _save_gradient(self, module, grad_input, grad_output) -> None:
         self.gradients = grad_output[0].detach()
 
     def generate(self, image: torch.Tensor, class_idx: int) -> np.ndarray:
@@ -230,9 +225,6 @@ class GradCAM:
         if activations is None or gradients is None:
             raise RuntimeError("Grad-CAM hooks did not capture activations/gradients.")
 
-        # Handle channels-last layouts (e.g. torchvision Swin emits BxHxWxC).
-        # Convolutional backbones emit BxCxHxW where the channel dim (1) far
-        # exceeds the spatial dims; channels-last has the largest dim at -1.
         if activations.dim() == 4 and activations.shape[-1] > activations.shape[1]:
             activations = activations.permute(0, 3, 1, 2).contiguous()
             gradients = gradients.permute(0, 3, 1, 2).contiguous()
@@ -258,7 +250,7 @@ class GradCAM:
     def __enter__(self) -> "GradCAM":
         return self
 
-    def __exit__(self, exc_type, exc_val, exc_tb) -> None:  # noqa: ANN001
+    def __exit__(self, exc_type, exc_val, exc_tb) -> None:
         self.remove()
 
 

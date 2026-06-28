@@ -11,7 +11,7 @@ from typing import Dict, List, Optional
 
 import matplotlib
 
-matplotlib.use("Agg")  # headless backend for servers / CI
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from sklearn.metrics import (
@@ -114,9 +114,6 @@ def compute_classification_metrics(
     }
 
 
-# -----------------------------------------------------------------------------
-# Plotting
-# -----------------------------------------------------------------------------
 def plot_training_curves(history: Dict[str, List[float]], out_path: str | Path) -> None:
     """Plot train/val loss and the monitored AUROC across epochs."""
     epochs = range(1, len(history.get("train_loss", [])) + 1)
@@ -269,8 +266,8 @@ def write_metrics_markdown(
     title: str = "Per-class metrics",
 ) -> None:
     """Write a Markdown table of per-class AUROC/precision/recall/F1."""
-    per_class_auroc: Dict[str, float] = auroc["per_class"]  # type: ignore[assignment]
-    per_class_cls: Dict[str, Dict[str, float]] = cls_metrics["per_class"]  # type: ignore[assignment]
+    per_class_auroc: Dict[str, float] = auroc["per_class"]
+    per_class_cls: Dict[str, Dict[str, float]] = cls_metrics["per_class"]
     lines = [
         f"# {title}",
         "",

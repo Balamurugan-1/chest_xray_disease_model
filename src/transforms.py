@@ -12,7 +12,6 @@ import albumentations as A
 import numpy as np
 from albumentations.pytorch import ToTensorV2
 
-# ImageNet normalisation constants (RGB).
 IMAGENET_MEAN = (0.485, 0.456, 0.406)
 IMAGENET_STD = (0.229, 0.224, 0.225)
 
@@ -55,7 +54,7 @@ def build_train_transforms(image_size: int = 224) -> A.Compose:
 
 def build_val_transforms(image_size: int = 224) -> A.Compose:
     """Deterministic pipeline for validation/test/inference."""
-    resize = int(round(image_size * 1.14))  # resize slightly larger, then crop
+    resize = int(round(image_size * 1.14))
     return A.Compose(
         [
             A.Resize(height=resize, width=resize),

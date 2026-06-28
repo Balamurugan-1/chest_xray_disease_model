@@ -20,8 +20,6 @@ import numpy as np
 import torch
 import yaml
 
-# Canonical NIH ChestX-ray14 label set (14 pathologies). "No Finding" is handled
-# implicitly as the absence of all pathologies and is therefore not a column.
 NIH_LABELS: List[str] = [
     "Atelectasis",
     "Cardiomegaly",
@@ -40,9 +38,6 @@ NIH_LABELS: List[str] = [
 ]
 
 
-# -----------------------------------------------------------------------------
-# Configuration
-# -----------------------------------------------------------------------------
 def load_config(config_path: str | os.PathLike) -> Dict[str, Any]:
     """Load a YAML configuration file into a nested dictionary."""
     with open(config_path, "r", encoding="utf-8") as handle:
@@ -68,9 +63,6 @@ def flatten_config(config: Dict[str, Any], parent_key: str = "") -> Dict[str, An
     return items
 
 
-# -----------------------------------------------------------------------------
-# Reproducibility
-# -----------------------------------------------------------------------------
 def seed_everything(seed: int, deterministic: bool = True) -> None:
     """Seed Python, NumPy, Torch and CUDA for reproducible runs.
 
@@ -87,18 +79,16 @@ def seed_everything(seed: int, deterministic: bool = True) -> None:
     if deterministic:
         torch.backends.cudnn.deterministic = True
         torch.backends.cudnn.benchmark = False
-        # Required for some deterministic CUDA kernels.
         os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
         try:
             torch.use_deterministic_algorithms(True, warn_only=True)
         except (AttributeError, RuntimeError):
-            # Older torch versions or unsupported ops: fall back gracefully.
             pass
     else:
         torch.backends.cudnn.benchmark = True
 
 
-def seed_worker(worker_id: int) -> None:  # noqa: ARG001 - signature fixed by DataLoader
+def seed_worker(worker_id: int) -> None:
     """Per-worker seeding hook for DataLoader determinism."""
     worker_seed = torch.initial_seed() % 2**32
     np.random.seed(worker_seed)
@@ -110,9 +100,6 @@ def get_device() -> torch.device:
     return torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
-# -----------------------------------------------------------------------------
-# Logging
-# -----------------------------------------------------------------------------
 def setup_logger(name: str, log_dir: str | os.PathLike, filename: str = "run.log") -> logging.Logger:
     """Create a logger that writes both to stdout and to a file."""
     Path(log_dir).mkdir(parents=True, exist_ok=True)
@@ -161,9 +148,6 @@ class CSVLogger:
             writer.writerow({k: row.get(k, "") for k in self._fieldnames})
 
 
-# -----------------------------------------------------------------------------
-# Checkpointing
-# -----------------------------------------------------------------------------
 def save_checkpoint(state: Dict[str, Any], path: str | os.PathLike) -> None:
     """Save a training checkpoint atomically."""
     path = Path(path)

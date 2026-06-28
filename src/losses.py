@@ -79,7 +79,6 @@ class AsymmetricLoss(nn.Module):
         probs_pos = probs
         probs_neg = 1.0 - probs
 
-        # Asymmetric probability shifting clips easy negatives.
         if self.clip > 0:
             probs_neg = (probs_neg + self.clip).clamp(max=1.0)
 
@@ -87,7 +86,6 @@ class AsymmetricLoss(nn.Module):
         loss_neg = (1.0 - targets) * torch.log(probs_neg.clamp(min=self.eps))
         loss = loss_pos + loss_neg
 
-        # Asymmetric focusing.
         pt_pos = probs_pos * targets
         pt_neg = probs_neg * (1.0 - targets)
         pt = pt_pos + pt_neg

@@ -47,7 +47,7 @@ def generate_gradcam_examples(
     Returns:
         List of written file paths.
     """
-    import cv2  # local import keeps module import light
+    import cv2
 
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
